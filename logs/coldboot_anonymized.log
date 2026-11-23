@@ -1,0 +1,450 @@
+=== TENDA BE6L PRO COLD BOOT LOG ===
+Secure key does not exist
+phy_config efuse load. 
+phy efuse load done. 
+phy_config efuse load done
+bus2dram in_order mode
+
+HWCONF is 1f
+
+
+AN7552DRAMC V0.4
+
+MPLL setting done !!!
+dram_type = PCDDR3, data_rate = 1866
+DIV mode = 2
+APHY RG Setting
+DelayCellTimex100 (cell=1104)
+MRW RK0 MR#2 = 0x220
+MRW RK0 MR#3 = 0x0
+MRW RK0 MR#1 = 0x0
+MRW RK0 MR#0 = 0x1114
+[Dramc] PCDDR AC Timing update 
+
+DRVP driving setting info: 0x41
+ODTP driving setting info: 0x41
+DRVN driving setting info: 0x40
+ODTN driving setting info: 0x40
+MRW RK0 MR#2 = 0x20
+MRW RK0 MR#1 = 0x80
+MRW RK0 MR#1 = 0x0
+MRW RK0 MR#2 = 0x220
+MRW RK0 MR#3 = 0x4
+MRW RK0 MR#3 = 0x0
+DRAM FLOW DONE!!!
+Secure key does not exist
+phy_config efuse load. 
+phy efuse load done. 
+phy_config efuse load done
+[MTK] Start initializing gpio setting...
+MTK_GPIO_LOW config found! (12)
+MTK_GPIO_HIGH config found! (9,8)
+Start to set GPIO12=0
+Start to set GPIO9=1
+Start to set GPIO8=1
+[12][9,8]
+L2C_type:256K_L2C
+
+L1D cache size: 32 KB (with set/asso/line==128/4/64)
+L1I cache size: 32 KB (with set/asso/line==256/2/64)
+L2U cache size: 256 KB (with set/asso/line==256/16/64)
+
+
+U-Boot 2014.04-rc1-svn1891 (Aug 30 2024 - 16:47:51)
+
+DRAM:  512 MiB
+AN7563PT
+[MTK] Start uboot gpio init...
+Now running in RAM - U-Boot at: 9e9d9000
+spi_nand_probe: mfr_id=0xef, dev_id=0xaa 0x21
+Using Flash ECC.
+Detected SPI NAND Flash :  _SPI_NAND_DEVICE_ID_W25N01G, Flash Size=0x8000000
+bmt pool size: 81 
+BMT & BBT Init Success 
+FDT_MAGIC or IH_MAGIC check fail.
+Parse main image fail.
+NAND:  0 MiB
+In:    serial
+Out:   serial
+Err:   serial
+CPU0: found redistributor 0 region 0:9ea37030
+Net:   ecnt_eth
+Uip activated
+Not found TC Phy
+
+ETHERWAN & HSGMII mode
+pon-serdes setting
+pon-serdes setting done
+tenda led init
+[MTK[mtk_mw_cmd][588] [addr, writeval] = [0x1fa20218, 0x10]
+Boot from image1, flags:0x80000003
+Hit ctrl+c to stop autoboot:  2  1  0 
+
+Wait for upgrade... use ecnt_eth
+tenda upgrade timeout.
+bootm flag=0, states=70f
+## Loading kernel from FIT Image at 81800010 ...
+   Using 'conf@1' configuration
+   Trying 'kernel@1' kernel subimage
+     Description:  ECONET Linux kernel
+     Type:         Kernel Image
+     Compression:  lzma compressed
+     Data Start:   0x81802954
+     Data Size:    3321707 Bytes = 3.2 MiB
+     Architecture: ARM
+     OS:           Linux
+     Load Address: 0x80088000
+     Entry Point:  0x80088000
+     Hash algo:    sha1
+     Hash value:   3d6edf55fc061371d52836469511fc58328aafbe
+   Verifying Hash Integrity ... sha1+ OK
+## Loading fdt from FIT Image at 81800010 ...
+   Using 'conf@1' configuration
+   Trying 'fdt@1' fdt subimage
+     Description:  ECONET Flattened Device Tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x8180010c
+     Data Size:    10192 Bytes = 10 KiB
+     Architecture: ARM
+   Verifying Hash Integrity ... OK
+   Booting using the fdt blob at 0x8180010c
+   Uncompressing Kernel Image ... OK
+   Loading Device Tree to 9c9cc000, end 9c9d17cf ... OK
+
+Starting kernel ...
+
+** 23 printk messages dropped **
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 449604K/522752K available (7168K kernel code, 247K rwdata, 1504K rodata, 1024K init, 894K bss, 73148K reserved, 0K cma-reserved, 0K highmem)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 64
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: Distributor has no Range Selector support
+[    0.000000] GICv3: 16 PPIs implemented
+[    0.000000] GICv3: no VLPI support, no direct LPI support
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x09080000
+[    0.000000] random: get_random_bytes called from start_kernel+0x2a4/0x3d0 with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 25.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+[    0.000004] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+[    0.000010] Switching to timer-based delay loop, resolution 40ns
+[    0.000087] Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=250000)
+[    0.000096] pid_max: default: 32768 minimum: 301
+[    0.000197] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.000205] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.000723] CPU: Testing write buffer coherency: ok
+[    0.000917] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.001219] Setting up static identity map for 0x80100000 - 0x80100060
+[    0.001278] rcu: Hierarchical SRCU implementation.
+[    0.001393] gic-its@09020000: unable to locate ITS domain
+[    0.001526] smp: Bringing up secondary CPUs ...
+[    0.001911] GICv3: CPU1: found redistributor 1 region 0:0x090a0000
+[    0.001936] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.002034] smp: Brought up 1 node, 2 CPUs
+[    0.002043] SMP: Total of 2 processors activated (100.00 BogoMIPS).
+[    0.002048] CPU: All CPU(s) started in SVC mode.
+[    0.004030] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.004045] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.004538] NET: Registered protocol family 16
+[    0.004811] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.005881] No ATAGs?pstore: Registered ramoops as persistent store backend
+[    0.006256] ramoops: using 0x40000@0x84100000, ecc: 0
+[    0.011320] 
+[    0.011320] an7552_serdes_common_phy_probe
+[    0.011372] serdes_common_phy->Ana_csr_base= e0868000
+[    0.011377] serdes_common_phy->Dig_csr_base= e086a000
+[    0.011381] serdes_common_phy->Multi_sgmii_base= e086c000
+[    0.011439] 
+[    0.011439] l2c_sram_size:0x0
+[    0.011444] 
+[    0.011444] kthread_run(reset_pcie_wifi_thread_act 
+[    0.014309] Initializing Ecnt Event Netlink Socket
+
+[    0.014331] Initializing Econet Event Netlink Socket nl_sk = (ptrval)
+
+[    0.018813] ecnt-hsdma 1fa01800.dma-controller: Econet HSDMA driver registered
+[    0.018913] iommu: Default domain type: Translated 
+[    0.019350] NET: Registered protocol family 8
+[    0.019356] NET: Registered protocol family 20
+[    0.019638] clocksource: Switched to clocksource arch_sys_counter
+[    0.020153] thermal_sys: Registered thermal governor 'step_wise'NET: Registered protocol family 2
+[    0.020766] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.020790] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.020828] TCP bind hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.020886] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.020937] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.020955] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.021070] NET: Registered protocol family 1
+[    0.021091] PCI: CLS 0 bytes, default 64
+[    0.021693] 
+[    0.021693] XPON xsgmii_drv_probe
+[    0.021700] 
+[    0.021700] XPON_XSGMII driver version: 7552.4.20230915
+[    0.021700]  improve jit tol setting 
+[    0.021706] sgmii:int_id: 0
+[    0.021710] xsgmii_get_base 
+[    0.021714] 
+[    0.021714] common_phy Get_Base:0x1faf3000
+[    0.021718] 
+[    0.021718] common_phy Get_Base:0x1faf4000
+[    0.021722] 
+[    0.021722] common_phy Get_Base:0x1fa84000
+[    0.021744] sgmii:int_name: xpon_xsgmii
+[    0.021748] XOPN_xsgmii region= 3
+[    0.021755] XOPN_xsgmii->pcs2_base			= 0xe0876a00
+[    0.021759] XOPN_xsgmii->an_base			= 0xe0878000
+[    0.021764] XOPN_xsgmii->ra_base			= 0xe087a000
+[    0.021768] XOPN_xsgmii->phya_base			= 0xe0868000
+[    0.021772] XOPN_xsgmii->multi_sgmii_base	= 0xe086c000
+[    0.021777] XOPN_xsgmii->pma_base			= 0xe086a000
+[    0.021861] xsgmii_proc_init
+[    0.022201] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 10 not found
+[    0.022210] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 11 not found
+[    0.022219] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 12 not found
+[    0.022227] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 13 not found
+[    0.022236] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 14 not found
+[    0.022244] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 15 not found
+[    0.022252] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 16 not found
+[    0.022261] ecnt-frame_engine 1fb50000.frame_engine: IRQ index 17 not found
+[    0.022569] ecnt-npu 1e800000.npu: ecnt_npu use 1GB DMA for coherent map
+[    0.022776] irq-0: 110 irq-1: 111 
+[    0.022776] (ecnt_pon_phy_probe) probe start
+[    0.022883] (ecnt_pon_phy_probe) rg_base1= 0xe092a000
+[    0.022890] 
+[    0.022890] common_phy Get_Base:0x1faf3000
+[    0.022895] 
+[    0.022895] common_phy Get_Base:0x1faf4000
+[    0.023133] test_uc:(ptrval) test_c:(ptrval) cpu_top->base:(ptrval)
+[    0.023197] [apb_timer] ecnt_timer_drv_probe
+[    0.023213] [timer] res->name:apb_timer1@1fbf0100
+[    0.023337] 
+[    0.023337] i2c_slave init(ecnt_i2c_slave_drv_probe) done
+[    0.023528] [i2s] ecnt_i2s_drv_probe
+[    0.023616] 
+[    0.023616] pbus_monitor init(ecnt_pbus_monitor_drv_probe) done
+[    0.024270] workingset: timestamp_bits=14 max_order=17 bucket_order=3
+[    0.028917] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.029030] jffs2: version 2.2. (NAND) �� 2001-2006 Red Hat, Inc.
+[    0.057216] NET: Registered protocol family 38
+[    0.057304] io scheduler mq-deadline registered
+[    0.057310] io scheduler kyber registered
+[    0.057884] PCIe driver version: 7552.0.20230501
+[    0.057900] PCIe init.
+[    0.057904] Iven check
+[    0.057979] mtk-pcie 1fa90000.pcie: host bridge /pcie@1fa91000 ranges:
+[    0.057995] mtk-pcie 1fa90000.pcie:   MEM 0x20000000..0x23ffffff -> 0x20000000
+[    0.058012] 
+[    0.058012] =====pcie_parse_port=11===base_num=0===port->reg_base=1fa90000==port->base=e09f4000========
+[    0.058012] =====pcie_parse_port=33===base_num=0===port->reg_base=1fa90000==port->base=e09f4000========
+[    0.058012] =====pcie_parse_port=44===base_num=0===port->reg_base=1fa91000==port->base=e09f5000========
+[    0.058012] =====pcie_parse_port=22==ecnt_pcie->mac0_base=e09f4000=e09f5000==0==========
+[    0.058027] 
+[    0.058027] ========pcie_probe==before==0x1fa2018c=0===========
+[    0.058027] ========pcie_probe==after==0x1fa2018c=7===========
+[    0.058033] 
+[    0.058033] ===EN7552 PCIe init===
+[    0.058037] 
+[    0.058037] ===mt7512_pcie_reset mdelay 600===
+[    1.013081] mtk-pcie 1fa90000.pcie: pcie rc 0 linkup success
+[    1.013091] mtk-pcie 1fa90000.pcie: set MEM trans window[0]: cpu_addr = 0x20000000, pci_addr = 0x20000000, size = 0x4000000
+[    1.013097] mtk-pcie 1fa90000.pcie: ======orig===PCIE_MMIO_CTRL 0
+[    1.013104] mtk-pcie 1fa90000.pcie: ======after===PCIE_MMIO_CTRL 1
+[    1.013129] 
+[    1.013129] ==mtk_pcie_setup_irq==port->irq 53==,port->irq_err 54=====
+[    1.013165] 
+[    1.013165] ===============PCIe check===tmp_reg=========81014c3===========
+[    1.013257] mtk-pcie 1fa90000.pcie: PCI host bridge to bus 0000:00
+[    1.013268] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.013276] pci_bus 0000:00: root bus resource [mem 0x20000000-0x23ffffff]
+[    1.013304] pci 0000:00:00.0: [14c3:0810] type 01 class 0x060400
+[    1.014161] PCI: bus0: Fast back to back transfers disabled
+[    1.014171] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.014340] pci 0000:01:00.0: [14c3:7992] type 00 class 0x028000
+[    1.014627] pci 0000:01:00.0: reg 0x10: [mem 0x00000000-0x001fffff 64bit]
+[    1.014733] pci 0000:01:00.0: reg 0x18: [mem 0x00000000-0x00007fff 64bit]
+[    1.015502] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+[    1.015638] pci 0000:01:00.0: 2.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s x1 link at 0000:00:00.0 (capable of 15.752 Gb/s with 8 GT/s x2 link)
+[    1.016432] PCI: bus1: Fast back to back transfers disabled
+[    1.016442] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.016464] pci 0000:00:00.0: BAR 8: assigned [mem 0x20000000-0x202fffff]
+[    1.016474] pci 0000:01:00.0: BAR 0: assigned [mem 0x20000000-0x201fffff 64bit]
+[    1.016560] pci 0000:01:00.0: BAR 2: assigned [mem 0x20200000-0x20207fff 64bit]
+[    1.016645] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    1.016654] pci 0000:00:00.0:   bridge window [mem 0x20000000-0x202fffff]
+[    1.018684] 
+[    1.018684]  mt7512_pcie_fixup: 0x1438 = 20000016 
+[    1.018684]  mt7512_pcie_rc0_retrain: 80 = 0141dc23 80 = 01608c12 
+[    2.030733] 
+[    2.030733] RC0 Link Traing Result: 10120008 
+[    2.033738] ===EN7552 Pbus 0 for PCIe init===
+[    2.033738] ========pcie_probe====0x1fbe3400=20000000===========
+[    2.033738] ========pcie_probe====0x1fbe3404=ff000000===========
+[    2.033738] ========pcie_probe====after pbus setting=======
+[    2.033738] ========pcie_probe====0x1fbe3400=20000000===========
+[    2.033738] ========pcie_probe====0x1fbe3404=ffc00000===========
+[    2.033738] ========pcie_probe====0x1fa91510=e00f===========
+[    2.033738] kthread_run(pcie_int13_thread_act 
+[    2.033933] mtk-pcie 1fa92000.pcie: host bridge /pcie@1fa92000 ranges:
+[    2.033948] mtk-pcie 1fa92000.pcie:   MEM 0x24000000..0x27ffffff -> 0x24000000
+[    2.033976] 
+[    2.033976] =====pcie_parse_port=11===base_num=1===port->reg_base=1fa92000==port->base=e09f7000========
+[    2.033976] =====pcie_parse_port=22==ecnt_pcie->mac0_base=e09f4000=e09f5000==e09f7000==========
+[    2.033985] 
+[    2.033985] ========pcie_probe==before==0x1fa2018c=7===========
+[    2.033985] ========pcie_probe==after==0x1fa2018c=7===========
+[    2.033995] mtk-pcie 1fa92000.pcie: pcie rc 1 linkup success
+[    2.034003] mtk-pcie 1fa92000.pcie: set MEM trans window[0]: cpu_addr = 0x24000000, pci_addr = 0x24000000, size = 0x4000000
+[    2.034010] mtk-pcie 1fa92000.pcie: ======orig===PCIE_MMIO_CTRL 0
+[    2.034016] mtk-pcie 1fa92000.pcie: ======after===PCIE_MMIO_CTRL 1
+[    2.034039] 
+[    2.034039] ==mtk_pcie_setup_irq==port->irq 55==,port->irq_err 56=====
+[    2.034081] 
+[    2.034081] ===============PCIe check===tmp_reg=========81114c3===========
+[    2.034166] mtk-pcie 1fa92000.pcie: PCI host bridge to bus 0001:00
+[    2.034176] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    2.034183] pci_bus 0001:00: root bus resource [mem 0x24000000-0x27ffffff]
+[    2.034208] pci 0001:00:00.0: [14c3:0811] type 01 class 0x060400
+[    2.035054] PCI: bus0: Fast back to back transfers disabled
+[    2.035063] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    2.035232] pci 0001:01:00.0: [14c3:799a] type 00 class 0x028000
+[    2.035518] pci 0001:01:00.0: reg 0x10: [mem 0x00000000-0x001fffff 64bit]
+[    2.035625] pci 0001:01:00.0: reg 0x18: [mem 0x00000000-0x00007fff 64bit]
+[    2.036391] pci 0001:01:00.0: PME# supported from D0 D3hot D3cold
+[    2.036527] pci 0001:01:00.0: 2.000 Gb/s available PCIe bandwidth, limited by 2.5 GT/s x1 link at 0001:00:00.0 (capable of 7.876 Gb/s with 8 GT/s x1 link)
+[    2.037321] PCI: bus1: Fast back to back transfers disabled
+[    2.037330] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    2.037351] pci 0001:00:00.0: BAR 8: assigned [mem 0x24000000-0x242fffff]
+[    2.037361] pci 0001:01:00.0: BAR 0: assigned [mem 0x24000000-0x241fffff 64bit]
+[    2.037448] pci 0001:01:00.0: BAR 2: assigned [mem 0x24200000-0x24207fff 64bit]
+[    2.037532] pci 0001:00:00.0: PCI bridge to [bus 01]
+[    2.037542] pci 0001:00:00.0:   bridge window [mem 0x24000000-0x242fffff]
+[    2.039575] 
+[    2.039575]  mt7512_pcie_fixup: 0x2438 = 24000016 
+[    2.039575]  mt7512_pcie_rc1_retrain: 80 = 0141dc13 80 = 01608c12 
+[    3.051623] 
+[    3.051623] RC1 Link Traing Result: 10120008 
+[    3.054628] ===EN7552 Pbus 1 for PCIe init===
+[    3.054628] ========pcie_probe====0x1fbe3408=21000000===========
+[    3.054628] ========pcie_probe====0x1fbe340c=ff000000===========
+[    3.054628] ========pcie_probe====after pbus setting=======
+[    3.054628] ========pcie_probe====0x1fbe3408=24000000===========
+[    3.054628] ========pcie_probe====0x1fbe340c=ffc00000===========
+[    3.054628] ========pcie_probe====0x1fa92510=e00f===========ecnt_register_hook fail, pcie_api_hook already registered
+[    3.054648] pcie ecnt_dev_fe_api_op register fail
+[    3.055453] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    3.056076] printk: console [ttyS0] disabled
+[    3.056133] 1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 118, base_baud = 115200) is a 8250
+[    4.289540] printk: console [ttyS0] enabled
+[    4.293952] port 0 uart_register_driver fail!!
+[    4.298401] ecnt-uart2: probe of 1fbf0300.serial failed with error -16
+[    4.309713] brd: module loaded
+[    4.313155] IS_SPIFLASH=0x0, IS_NANDFLASH=0x1, (0xBFA10114)=0x6)
+[    4.319178] spi_nand_probe: mfr_id=0xef, dev_id=0xaa 0x21
+[    4.324792] Using Flash ECC.
+[    4.327677] Detected SPI NAND Flash :  _SPI_NAND_DEVICE_ID_W25N01G, Flash Size=0x8000000
+[    4.884706] 
+[    4.884706] Block: bad=0, total=1024, bad rate:(0 / 10000).
+[    4.891752] spi nand flash
+[    4.895228] libphy: Fixed MDIO Bus: probed
+[    4.899326] tun: Universal TUN/TAP device driver, 1.6
+[    4.904435] PPP generic driver version 2.4.5
+[    4.908754] PPP BSD Compression module registered
+[    4.913472] PPP Deflate Compression module registered
+[    4.918529] PPP MPPE Compression module registered
+[    4.923326] NET: Registered protocol family 24
+[    4.927773] PPTP driver version 0.8.5
+[    4.931707] airoha-thermal_phy 1efbd000.thermal_phy: Thermal Sensor address probe start
+[    4.939718] airoha-thermal_phy 1efbd000.thermal_phy: thermal driver version : 20231122
+[    4.967654] airoha-thermal_phy 1efbd000.thermal_phy: This IC is calibrated
+[    4.974533] airoha-thermal_phy 1efbd000.thermal_phy: EN7552 Init check code_30:23227 , Slope:5565
+[    5.003459] airoha-thermal_phy 1efbd000.thermal_phy: Thermal Sensor address probe done
+[    5.011706] airoha-wdt 1fbf0100.watchdog: Watchdog enabled (timeout=28 sec, nowayout=0)
+[    5.019901] hidraw: raw HID events driver (C) Jiri Kosina
+[    5.025393] GACT probability on
+[    5.028533] Mirror/redirect action on
+[    5.032212] u32 classifier
+[    5.034914]     input device check on
+[    5.038569]     Actions configured
+[    5.042402] nf_conntrack_rtsp v0.7 loading
+[    5.046544] nf_conntrack_rtcp v0.7 loading
+[    5.050649] port #0: 8027
+[    5.053293] nf_nat_rtsp v0.7 loading
+[    5.056989] xt_time: kernel timezone is -0000
+[    5.061473] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    5.067261] gre: GRE over IPv4 demultiplexor driver
+[    5.072148] ip_gre: GRE over IPv4 tunneling driver
+[    5.077665] IPv4 over IPsec tunneling driver
+[    5.082329] ipt_CLUSTERIP: ClusterIP Version 0.8 loaded successfully
+[    5.088685] Initializing XFRM netlink socket
+[    5.093359] NET: Registered protocol family 10
+[    5.098855] Segment Routing with IPv6
+[    5.102744] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    5.109400] ip6_gre: GRE over IPv6 tunneling driver
+[    5.114644] NET: Registered protocol family 17
+[    5.119096] NET: Registered protocol family 15
+[    5.123610] Bridge firewalling registered
+[    5.127732] l2tp_core: L2TP core driver, V2.0
+[    5.132102] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    5.136885] l2tp_netlink: L2TP netlink interface
+[    5.141538] 8021q: 802.1Q VLAN Support v1.8
+[    5.145727] lib80211: common routines for IEEE802.11 drivers
+[    5.151401] Tenda wlan init proc 
+[    5.151401]  [wm_init(250)] INFO
+[    5.158045] Registering SWP/SWPB emulation handler
+[    5.164834] 
+[    5.164834] Airoha: flash device 0x02000000 at 0x00000000
+[    5.172037] EN7512 mtd init: spi nand probe enter
+[    5.176737] [spi_nand_setup] : Enter 
+[    5.180698] nand: device found, Manufacturer ID: 0xef, Chip ID: 0xaa
+[    5.187042] nand: Winbond  _SPI_NAND_DEVICE_ID_W25N01G
+[    5.192180] nand: 128 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+[    5.199746] nand: NAND_ECC_NONE selected by board driver. This is not recommended!
+[    5.207324] nand_scan_ident ok
+[    5.210380] [spi_nand_setup]: chip size =  0x8000000, erase_shift=0x11
+[    5.238631] bmt pool size: 81 
+[    5.242762] BMT & BBT Init Success 
+[    5.246273] 12 cmdlinepart partitions found on MTD device EN7512-SPI_NAND
+[    5.253063] Creating 12 MTD partitions on "EN7512-SPI_NAND":
+[    5.258720] 0x000000000000-0x000000080000 : "bootloader"
+[    5.264565] 0x000000080000-0x000000100000 : "u-boot-env"
+[    5.270335] 0x000000100000-0x000000500000 : "Factory"
+[    5.275814] 0x000000500000-0x000002cc0000 : "KernelFS1"
+[    5.281582] 0x000000900000-0x000002cc0000 : "RootFS1"
+[    5.287161] 0x000002cc0000-0x000005480000 : "KernelFS2"
+[    5.292922] 0x0000030c0000-0x000005480000 : "RootFS2"
+[    5.298494] 0x000005480000-0x000005c80000 : "CFM"
+[    5.303646] 0x000005c80000-0x000006480000 : "CFM_BACKUP"
+[    5.309384] 0x000006480000-0x000006880000 : "CFG"
+[    5.314512] 0x000006880000-0x000006c80000 : "MISC2"
+[    5.319844] 0x000006c80000-0x000007000000 : "art"
+[    5.327472] VFS: Mounted root (squashfs filesystem) readonly on device 31:4.
+[    5.335565] Freeing unused kernel memory: 1024K
+[    5.359829] Run /sbin/init as init process
+cp: can't stat '/etc_ro/config_encrypt_pass': No such file or directory
+cp: can't stat '/etc_ro/rsa_public_key.pem': No such file or directory
+cp: can't stat '/etc_ro/signed_key': No such file or directory
+cp: can't stat '/etc_ro/speedtest-config.php':[    5.747615] random: fast init done
+ No such file or directory
+umount: can't unmount /tmp: Invalid argument
+mkdir: can't create directory '/var/run': File exists
+/etc_ro/init.d/rcS: line 9: chown: not found
+/etc_ro/init.d/rcS: line 9: chown: not found
+/etc_ro/init.d/rcS: line 9: chown: not found
+[shared_software] init start.....
+udevd[    5.870640] udevd (113): /proc/113/oom_adj is deprecated, please use /proc/113/oom_score_adj instead.
+[113]: parse_config_file: can't open '/etc/udev/udev.conf' as config file: No such file or directory
+chpasswd: password for 'root' changed
+[    6.654417] nand: from 0x07200000, len 4
+[    6.658665] nand: from 0x07200000, len 116
+[    6.667162] nand: from 0x07200000, len 4
+[    6.671152] nand: from 0x07200000, len 116
+[    6.679546] nand: from 0x07200000, len 4
+[    6.683527] nand: from 0x07200000, len 116
+[cfg_init][country_code] apmibget: CN
+[cfg_init][product_name] [    6.693579] nand: from 0x07200000, len 4
