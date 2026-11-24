@@ -1,0 +1,3 @@
+Filesystem                Size      Used Available Use% Mounted on
+rootfs                  226.1M     13.9M    212.2M   6% /
+devtmpfs                226.1M         0    226.1M   0% /dev

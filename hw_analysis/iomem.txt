@@ -1,0 +1,29 @@
+09000000-0901ffff : GICD
+09080000-090fffff : GICR
+1fa08000-1fa08fff : 1fa08000.pcs mac
+1fa10000-1fa1013f : 1fa10000.spi spi@1fa10000
+1fa11000-1fa1115f : 1fa10000.spi spi@1fa10000
+1fa80000-1fa80063 : 1fa08000.pcs an
+1fa80a00-1fa80b67 : 1fa08000.pcs pcs
+1fa84000-1fa84684 : 1fa08000.pcs multi
+1fa86000-1fa863ff : 1fa08000.pcs rate
+1fa91000-1fa91fff : 1fa91000.pcie port0
+1fa93700-1fa93c67 : 1fa93700.phy phy@1fa93700
+1fa95700-1fa95c67 : 1fa95700.phy phy@1fa95700
+1faf3000-1faf3fff : 1fa08000.pcs phya
+1faf4000-1faf4fff : 1fa08000.pcs pma
+1fb00000-1fb0096f : 1fb00000.system-controller system-controller@1fb00000
+1fb50000-1fb525ff : 1fb50000.ethernet fe
+1fb54000-1fb55fff : 1fb50000.ethernet qdma0
+1fb56000-1fb57fff : 1fb50000.ethernet qdma1
+1fb58000-1fb5ffff : 1fb58000.switch switch@1fb58000
+1fbf0000-1fbf002f : serial
+1fbf9000-1fbf9083 : 1fb50000.ethernet gdmp
+20000000-21ffffff : pcie@1fa91000
+  20000000-202fffff : PCI Bus 0000:01
+    20000000-201fffff : 0000:01:00.0
+    20200000-20207fff : 0000:01:00.0
+80000000-86feffff : System RAM
+  80088000-80afffff : Kernel code
+  80c00000-80cbad1f : Kernel data
+87000000-9dffffff : System RAM

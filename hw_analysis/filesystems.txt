@@ -1,0 +1,14 @@
+nodev	sysfs
+nodev	tmpfs
+nodev	proc
+nodev	devtmpfs
+nodev	debugfs
+nodev	sockfs
+nodev	pipefs
+nodev	ramfs
+nodev	devpts
+	squashfs
+nodev	jffs2
+nodev	overlay
+nodev	ubifs
+nodev	pstore

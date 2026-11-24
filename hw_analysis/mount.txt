@@ -1,0 +1,4 @@
+rootfs on / type rootfs (rw,size=231484k,nr_inodes=57871)
+proc on /proc type proc (rw,relatime)
+sysfs on /sys type sysfs (rw,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=231484k,nr_inodes=57871,mode=755)

@@ -1,0 +1,10 @@
+major minor  #blocks  name
+
+  31        0        512 mtdblock0
+  31        1        512 mtdblock1
+  31        2       4096 mtdblock2
+  31        3       6144 mtdblock3
+  31        4      91648 mtdblock4
+  31        5       4096 mtdblock5
+  31        6       4096 mtdblock6
+  31        7       3584 mtdblock7
