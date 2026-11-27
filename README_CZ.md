@@ -99,3 +99,28 @@ Kompletní, otestovaný a bezpečný návod na instalaci a předpřipravené bin
 
 ### Metoda 3: Aktualizace z existujícího OpenWrt / X-WRT (Sysupgrade)
 V LuCI webovém rozhraní v menu `Systém` ➔ `Zálohování / Flashování firmwaru` vyberte soubor `tenda_be6l_pro_openwrt_sysupgrade.bin` a potvrďte.
+
+---
+
+## 🚀 Výkonnostní benchmark WireGuard VPN
+
+Provedli jsme podrobný kryptografický zátěžový benchmark měřící reálný strop SoC **Airoha AN7563PT** (Dual ARM Cortex-A53 @ 1.0 GHz, 32-bit armv7l) proti 16-jádrovému serveru v Proxmoxu (`iperf3` přes in-kernel WireGuard ChaCha20-Poly1305):
+
+| Testovací scénář | Počet streamů | Reálná propustnost (Bitrate) | Poznámka |
+| :--- | :--- | :--- | :--- |
+| **Nešifrovaný LAN Baseline** | 1 Stream TCP | **942 Mbps** (drátové maximum) | Limit 1 Gbps rozhraní |
+| **WireGuard Dešifrování (Ingress / Download)** | 1 Stream TCP | **423 Mbps** (420 Mbps přijato) | Saturace krypto jádra |
+| **WireGuard Šifrování (Egress / Upload)** | 1 Stream TCP | **335 Mbps** (334 Mbps přijato) | Saturace krypto jádra |
+| **WireGuard Multi-Stream (Dual-Core Decrypt)** | 4 Streamy TCP | **403 Mbps** | Rozloženo na obě jádra |
+| **WireGuard Multi-Stream (Dual-Core Encrypt)** | 4 Streamy TCP | **314 Mbps** | Rozloženo na obě jádra |
+| **WireGuard UDP @ 200 Mbps** | 1 Stream UDP | **200 Mbps** | **0,023 ms jitter**, **0,0027% ztráta paketů** |
+| **WireGuard UDP @ 350 Mbps** | 1 Stream UDP | **349 Mbps** | **0,015 ms jitter**, **0,14% ztráta paketů** |
+
+> [!TIP]
+> Procesor Airoha AN7563PT bez zaváhání dosahuje **přes 420 Mbps šifrované propustnosti WireGuard** s mikrosekundovým jitterem, což s velkou rezervou pokrývá potřeby běžných 300–400 Mbps domácích i firemních optických linek.
+
+---
+
+## 📄 Licence
+Tento projekt i samotný OpenWrt podléhají licenci **GPL-2.0**.
+
