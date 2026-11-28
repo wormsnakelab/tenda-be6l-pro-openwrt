@@ -1,6 +1,50 @@
-# Tenda BE6L Pro V1.0 – OpenWrt Wi-Fi 7 (802.11be) Dual-Bank Release
+# Tenda BE6L Pro V1.0 – Dual-Bank Firmware Research: X-WRT Port & Experimental OpenWrt
 
-Complete, tested, and unbrickable **OpenWrt** installation guide and pre-compiled release for the **Tenda BE6L Pro V1.0** Wi-Fi 7 router (Airoha AN7563PT + MediaTek MT7992).
+[![Base Firmware](https://img.shields.io/badge/Base%20Firmware-X--WRT%20(Linux%206.18.52)-blue.svg)](https://github.com/x-wrt/x-wrt)
+[![Clean OpenWrt Status](https://img.shields.io/badge/Clean%20OpenWrt-In%20Active%20Development-yellow.svg)](#1-firmware-reality-check--project-status)
+[![Wi-Fi 7 EHT160](https://img.shields.io/badge/Wi--Fi%207-802.11be%20EHT160-success.svg)](#)
+[![Ethernet Speed](https://img.shields.io/badge/Ethernet-2.5%20Gbps%20WAN%20%2B%201%20Gbps%20LAN-orange.svg)](#)
+[![Lead Maintainer](https://img.shields.io/badge/SoC%20Port%20Author-%40ptpt52-brightgreen.svg)](https://github.com/ptpt52)
+[![License](https://img.shields.io/badge/License-GPL--2.0-green.svg)](LICENSE)
+
+> 🇨🇿 **Česká verze:** Kompletního českého průvodce a zprávu o auditu naleznete v [README_CZ.md](README_CZ.md).
+
+Comprehensive research documentation, UART pinout, memory layout, and verified flashing procedures for the **Tenda BE6L Pro V1.0** Wi-Fi 7 router (Airoha AN7563PT + MediaTek MT7992).
+
+---
+
+## 📢 Technical Clarification & Project Status (Errata Notice – November 29, 2026)
+
+> [!IMPORTANT]
+> **Audit Disclosure – X-WRT vs. Vanilla Upstream OpenWrt:**  
+> In the initial v1.0 documentation (published on November 27, 2026), the term *OpenWrt* was used loosely to describe the running operating system. Following a rigorous technical audit, we clarify the precise firmware reality:
+> 
+> 1. **What is physically verified and working today (`VERIFIED`):**  
+>    The pre-compiled binaries currently distributed in the [`releases/`](releases/) directory are built from developer **[@ptpt52](https://github.com/ptpt52)'s** fork (**[X-WRT](https://github.com/x-wrt/x-wrt)** / `ptpt52/openwrt` on branch `airoha-master`). This build features X-WRT branding in LuCI, the proprietary `kmod-natflow` kernel accelerator, and vendor Wi-Fi adaptations. **This firmware is physically tested, verified, and operational on the Tenda BE6L Pro hardware.**
+> 2. **What is currently experimental (`EXPERIMENTAL`):**  
+>    A 100% clean, vanilla OpenWrt image (completely stripped of `natflow` and X-WRT branding, with standard STP bridging) has been compiled on our VM 140 lab environment and verified in an isolated testbed. However, it is still experimental and requires further long-term qualification before becoming our default release.
+> 3. **What is NOT yet in upstream OpenWrt.org (`NOT MERGED`):**  
+>    Official upstream `openwrt/openwrt` master does **not** currently contain out-of-the-box target support for the Tenda BE6L Pro.
+> 4. **No firmware flashing is literally "unbrickable":**  
+>    While our Dual-Bank method protects Bank 1 (keeping stock factory firmware intact as a fallback), any flash operation via U-Boot carries residual risk and requires UART hardware access if bootloader sectors are ever damaged.
+> 
+> *The original unedited v1.0 documentation has been preserved in [docs/archive/README_v1.0_2026-11-27_EN.md](docs/archive/README_v1.0_2026-11-27_EN.md) for full historical transparency.*
+
+---
+
+## 🚦 System & Subsystem Verification Matrix
+
+| Subsystem / Feature | Firmware Base Tested On | Status | Technical Notes |
+|---|---|---|---|
+| **U-Boot A/B Bootloader (`God1`)** | Vendor U-Boot 2014.04-rc1 | `VERIFIED` | 16-byte `God1` header validation with `0x80000004` bootflag works 100%. |
+| **Dual-Bank NAND Partitioning** | Winbond W25N01G (128 MB) | `VERIFIED` | Bank 2 (`0x2cc0000`) + Bank 3 overlay expansion (`33.7 MiB free`) verified. |
+| **X-WRT OS in Bank 2** | `ptpt52/openwrt` (Linux 6.18.52) | `VERIFIED` | Boots reliably, LuCI WebGUI active, `kmod-natflow` fast-path enabled. |
+| **Vanilla OpenWrt in Bank 2** | Local VM 140 build (no natflow) | `EXPERIMENTAL` | Boots in isolated lab testbed; long-term stability testing ongoing. |
+| **Wi-Fi 7 (MT7992) 5 GHz EHT160** | X-WRT (ptpt52 driver) | `VERIFIED` | 160 MHz channel width active, 2401.9 Mbps link rate with client driver fix. |
+| **Wi-Fi 7 (MT7992) 2.4 GHz EHT20/40** | X-WRT (ptpt52 driver) | `VERIFIED` | Reliable association for legacy IoT and 802.11be clients. |
+| **2.5G Port (Airoha EN8811HN)** | X-WRT & Linux 6.18.52 | `VERIFIED` | Negotiates full 2.5 Gbps line-rate with upstream switches. |
+| **Transparent Dumb AP (Bridged)** | Clean OpenWrt build | `PARTIALLY VERIFIED`| Requires `option stp '1'` and no `natflow` ingress hook to prevent L2 broadcast loops. |
+| **In-Kernel WireGuard VPN** | Linux 6.18.52 (`wireguard.ko`) | `VERIFIED` | Sustains 423 Mbps decrypt / 335 Mbps encrypt against 16-core server. |
 
 ---
 
@@ -26,46 +70,35 @@ Complete, tested, and unbrickable **OpenWrt** installation guide and pre-compile
 > * [x-wrt/x-wrt](https://github.com/x-wrt/x-wrt)
 > 
 > This repository builds directly upon **ptpt52's** foundational work. What we contribute here for the community:
-> 1. **Dual-Bank Safe Flash Method:** A verified procedure to install OpenWrt into **Bank 2**, keeping the original factory Tenda firmware in **Bank 1** 100% untouched as an unbrickable safety net.
+> 1. **Dual-Bank Safe Flash Method:** A verified procedure to install alternative firmware into **Bank 2**, keeping the original factory Tenda firmware in **Bank 1** 100% untouched as a safe recovery fallback.
 > 2. **U-Boot `God1` Header Reverse-Engineering:** Automated creation of bootable kernel FIT images matching the vendor bootloader's A/B image validation.
 > 3. **Expanded Storage Layout:** Utilizing unused space (Bank 3) to give users **35+ MiB of free persistent `/overlay` storage** for opkg/apk packages (instead of the stock 1 MB limit).
-> 4. **Pre-Built Community Binaries:** Verified, ready-to-flash clean OpenWrt builds with LuCI WebGUI, `kmod-natflow` HW offloading, and 160MHz Wi-Fi 7 out of the box.
-
----
-
-## 🚀 Features & Current Status
-
-* **OpenWrt Version:** OpenWrt SNAPSHOT (Linux kernel 6.18.52, armv7l / Cortex-A53 32-bit mode).
-* **Web Interface:** Full LuCI WebGUI included out of the box (`http://192.168.1.1` or configured IP).
-* **Wi-Fi 7 (802.11be / EHT):**
-  * `phy0.0`: 2.4 GHz (802.11be EHT20, 2×2 MIMO)
-  * `phy0.1`: 5 GHz (802.11be **EHT160 / 160 MHz width**, 2×2 MIMO, WPA3-SAE + WPA2-PSK)
-* **Wired Ethernet:**
-  * 1× 2.5 Gbps Port (WAN/LAN1, Airoha GDM2 / Intel I226-V compatible)
-  * 3× 1 Gbps Ports (LAN1–LAN3, internal MT7530 switch)
-* **HW Acceleration:** `kmod-natflow` fast-path routing enabled.
-* **Storage:** Clean SquashFS ROM (6.8 MiB) + writable UBIFS `/overlay` (**33.7 MiB free**).
-* **Dual-Boot Safety:** Bank 1 contains pristine stock factory firmware; Bank 2 runs OpenWrt.
+> 4. **Pre-Built Community Binaries:** Ready-to-flash verified X-WRT builds with LuCI WebGUI, `kmod-natflow` HW offloading, and 160 MHz Wi-Fi 7 out of the box.
 
 ---
 
 ## 🛠️ Hardware Specifications
 
-| Component | Specification |
-| :--- | :--- |
-| **Model** | Tenda BE6L Pro V1.0 |
-| **SoC** | Airoha / MediaTek **AN7563PT** (Dual-Core ARMv7 / Cortex-A53 running in 32-bit mode, 1.0 GHz) |
-| **RAM** | **512 MiB DDR3-1866** (Winbond / Nanya) |
-| **Storage** | **128 MiB SPI NAND Flash** (Winbond W25N01G, ID: `0xef, 0xaa 0x21`) |
-| **Wi-Fi 7 Subsystem** | MediaTek **MT7991AV** + **MT7976CN** (driven by upstream `mt7996/mt7992` driver) |
-| **Ethernet** | 1× 2.5 Gbps + 3× 1 Gbps |
-| **Power** | 12V DC / 1.5A |
+Verified against live procfs and sysfs telemetry from the physical device:
+
+| Component | Verified Specification | Source / Proof |
+| :--- | :--- | :--- |
+| **Model** | Tenda BE6L Pro V1.0 | Retail enclosure label |
+| **SoC** | Airoha / EcoNet **AN7563PT** (Dual-Core, 1.0 GHz) | `dmesg`, Device Tree |
+| **CPU Architecture** | **ARM Cortex-A53** (`0xd03`) running in **32-bit execution mode (ARMv7l / AArch32)** | `hw_analysis/cpuinfo.txt` |
+| **RAM** | **512 MiB DDR3-1866** (Winbond / Nanya) | `hw_analysis/meminfo.txt` |
+| **Storage** | **128 MiB SPI NAND Flash** (Winbond W25N01G, ID: `0xef, 0xaa, 0x21`) | U-Boot & Linux MTD |
+| **Wi-Fi 7 Subsystem** | MediaTek **MT7992** (PCI ID `14c3:7992`, driven by kernel `mt7996`) | `hw_analysis/pci_tree.txt` |
+| **Antenna Layout** | 5× internal PCB antennas (3T3R 5GHz EHT160 + 2T2R 2.4GHz EHT20/40) | Hardware inspection |
+| **Ethernet** | 1× 2.5 Gbps (Airoha EN8811HN PHY) + 3× 1 Gbps (MediaTek MT7530 switch) | `hw_analysis/airoha_eth.txt` |
+| **Serial Console (UART)** | 3.3V TTL, 115200 8N1 (prompt: `ECNT>`) | `docs/assets/03_...pinout.jpg` |
+| **Power** | 12V DC / 1.5A | External power brick |
 
 ---
 
 ## 🔌 Serial Console (UART) Pinout
 
-Opening the chassis requires popping the bottom clips. The UART pads are clearly labeled along the PCB edge:
+Opening the chassis requires popping the bottom clips with a plastic prying tool. The UART pads are clearly labeled along the PCB edge:
 
 ```text
 Board Edge:  [ GND | RX | TX | VCC ]
@@ -73,7 +106,7 @@ Board Edge:  [ GND | RX | TX | VCC ]
 
 * **Baud rate:** `115200`
 * **Data / Parity / Stop:** `8N1`
-* **Voltage level:** `3.3V TTL`
+* **Voltage level:** `3.3V TTL` *(Do NOT use 5V!)*
 * **Connections to USB-UART adapter:**
   * Router `GND` ➔ Adapter `GND`
   * Router `TX`  ➔ Adapter `RX`
@@ -86,21 +119,21 @@ Photos of the UART silkscreen and soldered header are in [`docs/assets/03_tenda_
 
 ## 📥 Downloads & Binary Checksums
 
-Pre-built binaries are available in the [`releases/`](releases/) directory and under GitHub Releases:
+Pre-built binaries are available in the [`releases/`](releases/) directory:
 
-| File Name | Size | SHA256 Checksum | Purpose |
-| :--- | :--- | :--- | :--- |
-| **`tenda_be6l_pro_openwrt_initramfs.bin`** | 9.9 MB | `e121620b6284daa9e31804487a734566b993683dd5d5397be1eea460a387113d` | Test in RAM without flashing |
-| **`openwrt_kernel_bank2.bin`** | 3.4 MB | `0998dc8634a6876d3ef4aa00a0f72e8a24b7d23f6fa84353b80dbd0346e80849` | Bank 2 Kernel FIT with `God1` header |
-| **`openwrt_rootfs_bank2.ubi`** | 7.3 MB | `98ee72ed9bf17a741c8ec3dcad876537d62c3ec37a2ef00de1f0bdeba80310c0` | Bank 2 RootFS UBI container |
-| **`tenda_be6l_pro_openwrt_sysupgrade.bin`** | 10.1 MB | `72fcdd1854b10313e9b48c5fe8838c3dfabe6d2446721efb63ca4ceb878c0e72` | Standard web upgrade via LuCI |
+| File Name | Size | SHA256 Checksum | Base Distribution | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **`openwrt_kernel_bank2.bin`** | 3.4 MB | `0998dc8634a6876d3ef4aa00a0f72e8a24b7d23f6fa84353b80dbd0346e80849` | `ptpt52/openwrt` (Linux 6.18.52) | `VERIFIED` |
+| **`openwrt_rootfs_bank2.ubi`** | 7.3 MB | `98ee72ed9bf17a741c8ec3dcad876537d62c3ec37a2ef00de1f0bdeba80310c0` | **X-WRT** (`r0-1590776` / `kmod-natflow`) | `VERIFIED` |
+| **`tenda_be6l_pro_openwrt_initramfs.bin`** | 9.9 MB | `e121620b6284daa9e31804487a734566b993683dd5d5397be1eea460a387113d` | `ptpt52/openwrt` RAM initramfs | `VERIFIED` |
+| **`tenda_be6l_pro_openwrt_sysupgrade.bin`** | 10.1 MB | `72fcdd1854b10313e9b48c5fe8838c3dfabe6d2446721efb63ca4ceb878c0e72` | X-WRT / OpenWrt sysupgrade image | `PARTIALLY VERIFIED` |
 
 ---
 
 ## 📖 Installation Guides
 
 ### Method 1: Safe RAM Boot (Zero Flash Writes)
-*Try OpenWrt in DRAM without modifying your NAND flash at all.*
+*Status: `VERIFIED`. Try the system in DRAM without modifying your NAND flash at all.*
 
 1. Connect your PC's Ethernet to router LAN1 port. Set PC IP to `192.168.1.66` (mask `255.255.255.0`).
 2. Run a TFTP server on your PC serving `tenda_be6l_pro_openwrt_initramfs.bin`.
@@ -111,12 +144,15 @@ Pre-built binaries are available in the [`releases/`](releases/) directory and u
    tftpboot 0x88000000 tenda_be6l_pro_openwrt_initramfs.bin
    bootm 0x88000000
    ```
-5. The router boots directly into OpenWrt in RAM! Power-cycling returns it immediately to factory firmware.
+5. The router boots directly into RAM! Power-cycling returns it immediately to factory firmware.
 
 ---
 
-### Method 2: Permanent Dual-Bank Flash into Bank 2 (Recommended & Unbrickable)
-*Flashes OpenWrt into Bank 2. Keeps Bank 1 (Stock Tenda OS) 100% untouched as a permanent backup!*
+### Method 2: Permanent Dual-Bank Flash into Bank 2 (Recommended)
+*Status: `VERIFIED`. Flashes alternative firmware into Bank 2. Keeps Bank 1 (Stock Tenda OS) 100% untouched as a safe fallback.*
+
+> [!WARNING]
+> While Bank 1 is kept untouched, writing to flash memory via U-Boot always carries residual risk. Make sure your power supply is stable and UART is properly connected before proceeding.
 
 1. Set up your TFTP server on `192.168.1.66` with `openwrt_rootfs_bank2.ubi` and `openwrt_kernel_bank2.bin`.
 2. Interrupt U-Boot with `Ctrl+C` to get the `ECNT>` prompt.
@@ -145,32 +181,27 @@ Pre-built binaries are available in the [`releases/`](releases/) directory and u
    ```
    *(Verify output: `Total of 3538944 byte(s) were the same`)*
 
-6. **Reboot into OpenWrt:**
+6. **Reboot:**
    ```text
    reset
    ```
-   U-Boot will automatically boot Image 2 (`0x80000004`), Linux will mount the UBI volume and expand the `/overlay` partition to full 35+ MiB!
-
----
-
-### Method 3: Upgrading from existing OpenWrt / X-WRT
-If your Tenda BE6L Pro is already running an earlier OpenWrt or X-WRT build:
-1. Log in to the LuCI Web interface (`System` ➔ `Backup / Flash Firmware`).
-2. Under **Flash new firmware image**, select `tenda_be6l_pro_openwrt_sysupgrade.bin`.
-3. Uncheck "Keep settings" if migrating across major builds, then click **Upload** and **Proceed**.
+   U-Boot will automatically validate the `God1` header, boot Image 2 (`0x80000004`), mount the UBI volume and expand the `/overlay` partition to full 35+ MiB!
 
 ---
 
 ## ⚡ Client-Side Wi-Fi 7 (802.11be) Notes & Troubleshooting
 
 ### Windows MediaTek MT7925 Driver Bug & Fix
-When pairing the Tenda BE6L Pro (MT7992 Wi-Fi 7 AP) with client laptops equipped with the **MediaTek MT7925** card:
-* **Issue (Driver v5.5.0.3498):** Suffer from an EHT rate-control / A-MPDU aggregation bug on 160MHz channels where download speeds collapse to ~4 Mbps.
+*Status: `VERIFIED` on X-WRT MT7992 AP.*  
+When pairing the Tenda BE6L Pro with client laptops equipped with the **MediaTek MT7925** card:
+* **Issue (Driver v5.5.0.3498):** Suffers from an EHT rate-control / A-MPDU aggregation bug on 160 MHz channels where download speeds collapse to ~4 Mbps.
 * **Solution:** Update the MT7925 Windows driver to official release **`5.7.0.5115`** or newer ([photo reference](docs/assets/08_windows_mt7925_driver_v5.7_fixed.jpg)). This restores full native **Wi-Fi 7 EHT160** speed at **2401.9 Mbps link rate** and **800–900 Mbps real throughput**.
 
 ---
 
 ## 🚀 WireGuard VPN Performance Benchmark
+
+*Status: `VERIFIED` (Measured on Linux 6.18.52 ptpt52 kernel with in-kernel `wireguard.ko`).*
 
 We conducted in-depth cryptographic stress benchmarks measuring the raw limit of the **Airoha AN7563PT** SoC (Dual ARM Cortex-A53 @ 1.0 GHz, 32-bit armv7l) against a 16-core dedicated server (`iperf3` over in-kernel WireGuard ChaCha20-Poly1305):
 
@@ -190,6 +221,6 @@ We conducted in-depth cryptographic stress benchmarks measuring the raw limit of
 ---
 
 ## 📄 License & Legal Notice
-* OpenWrt is licensed under the **GPL-2.0**.
+* OpenWrt and Linux kernel sources are licensed under the **GPL-2.0**.
 * All patches and upstream work referenced here belong to their respective authors, notably **ptpt52** and the **OpenWrt project**.
-* Flashing custom firmware involves opening hardware. While our Dual-Bank method protects Bank 1, proceed with appropriate care.
+* Flashing custom firmware involves opening hardware and using serial consoles. Proceed with appropriate care.
